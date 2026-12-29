@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Esercizi guidati di grammatica inglese con correzione e spiegazioni.">
+<title>English Practice</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">PERCORSO DI INGLESE</p>
+    <h1>English Practice</h1>
+    <p>Allenati, scegli le risposte e scopri le regole dopo aver completato ogni esercizio.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro panel">
+    <h2>Come funziona</h2>
+    <ol>
+      <li>Scegli un argomento e un livello.</li>
+      <li>Completa tutte le 5 domande senza vedere le soluzioni.</li>
+      <li>Premi <strong>Correggi esercizio</strong>: vedrai punteggio, risposte corrette e spiegazioni.</li>
+      <li>Puoi ripetere l'esercizio oppure passare al livello successivo.</li>
+    </ol>
+    <p class="note">Le spiegazioni compaiono soltanto dopo la consegna dell'intero esercizio.</p>
+  </section>
+  <div class="section-heading">
+    <div><h2>Argomenti</h2><p>10 argomenti · 3 livelli · 5 domande per livello</p></div>
+    <button class="button secondary" id="printAll" type="button">Stampa elenco esercizi</button>
+  </div>
+  <section id="topicGrid" class="topic-grid" aria-live="polite"></section>
+  <section id="exercise" class="panel exercise hidden" aria-live="polite"></section>
+  <footer><p>Materiale didattico per esercitazione. Le risposte vengono corrette nel browser e non sono inviate a un server.</p></footer>
+</main>
+<script src="assets/exercises.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
