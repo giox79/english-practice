@@ -2,7 +2,36 @@
 const grid=document.getElementById('topicGrid');
 const area=document.getElementById('exercise');
 let current=null, answers={};
+let spellingState=null;
+const JOB_WORDS=[
+  {word:'factory worker',clue:'This person helps make products in a factory.'},
+  {word:'plumber',clue:'This person repairs water pipes, taps and toilets.'},
+  {word:'doctor',clue:'This person examines patients and treats illnesses.'},
+  {word:'police officer',clue:'This person protects the public and investigates crimes.'},
+  {word:'scientist',clue:'This person carries out experiments and scientific research.'},
+  {word:'firefighter',clue:'This person puts out fires and rescues people.'},
+  {word:'lawyer',clue:'This person gives legal advice and can represent clients in court.'},
+  {word:'journalist',clue:'This person writes news stories and interviews people.'},
+  {word:'engineer',clue:'This person designs machines, bridges or technical systems.'},
+  {word:'hairdresser',clue:'This person cuts and styles people’s hair.'},
+  {word:'waiter',clue:'A man who serves food and drinks in a restaurant.'},
+  {word:'waitress',clue:'A woman who serves food and drinks in a restaurant.'},
+  {word:'office worker',clue:'This person works at a desk and deals with documents and emails.'}
+];
 const letters=['A','B','C'];
+const RESULTS_KEY='englishPracticeResultsV1';
+function getResults(){try{return JSON.parse(localStorage.getItem(RESULTS_KEY)||'[]')}catch(e){return []}}
+function saveResult(){
+  const errors=current.questions.length-current.questions.filter((q,i)=>answers[i]===q.correct).length;
+  const results=getResults();
+  results.push({topic:current.topic.title,level:current.level+1,total:current.questions.length,errors,correct:current.questions.length-errors,date:new Date().toLocaleString('it-IT')});
+  try{localStorage.setItem(RESULTS_KEY,JSON.stringify(results))}catch(e){}
+}
+function renderResultsReport(){
+  const results=getResults();
+  const tests=results.length, errors=results.reduce((n,r)=>n+r.errors,0), correct=results.reduce((n,r)=>n+r.correct,0), total=results.reduce((n,r)=>n+r.total,0);
+  return `<section id="resultsReport" class="results-report"><h2>Riepilogo dei risultati</h2><div class="report-stats"><div><strong>${tests}</strong><span>Test svolti</span></div><div><strong>${errors}</strong><span>Errori commessi</span></div><div><strong>${correct}</strong><span>Risposte corrette</span></div><div><strong>${total}</strong><span>Domande totali</span></div></div><h3>Dettaglio dei test</h3>${results.length?`<table><thead><tr><th>Data</th><th>Argomento</th><th>Livello</th><th>Corrette</th><th>Errori</th></tr></thead><tbody>${results.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.topic)}</td><td>${r.level}</td><td>${r.correct}/${r.total}</td><td>${r.errors}</td></tr>`).join('')}</tbody></table>`:'<p>Nessun test completato.</p>'}<p class="report-footnote">Riepilogo registrato su questo dispositivo e browser.</p></section>`;
+}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderTopics(){
   grid.innerHTML=EXERCISE_DATA.topics.map(t=>`
@@ -11,8 +40,11 @@ function renderTopics(){
       <div class="levels">
         ${[0,1,2].map((n)=>`<button class="button level-button" data-topic="${t.id}" data-level="${n}">Livello ${n+1}</button>`).join('')}
       </div>
+      ${t.id==='jobs-and-professions'?'<button class="button secondary spelling-launch" type="button">Allenamento spelling: scrivi le professioni</button>':''}
     </article>`).join('');
-  grid.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>start(b.dataset.topic,Number(b.dataset.level))));
+  grid.querySelectorAll('button[data-topic]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.topic,Number(b.dataset.level))));
+  const spellingButton=grid.querySelector('.spelling-launch');
+  if(spellingButton)spellingButton.addEventListener('click',()=>startSpelling(0,JOB_WORDS));
 }
 function start(topicId,level){
   const topic=EXERCISE_DATA.topics.find(t=>t.id===topicId);
@@ -22,6 +54,43 @@ function start(topicId,level){
   area.classList.remove('hidden');
   area.scrollIntoView({behavior:'smooth',block:'start'});
 }
+
+function normalizeWord(value){return String(value||'').trim().toLowerCase().replace(/\s+/g,' ');}
+function wordPrompt(word,stage){
+  if(stage===0)return word.split(' ').map(part=>part.split('').map((ch,i)=>i===0||i===part.length-1?ch:'_').join(' ')).join('   /   ');
+  if(stage===1)return word.split(' ').map(part=>part.split('').reverse().join(' ').toUpperCase()).join('   /   ');
+  return word.clue;
+}
+function startSpelling(stage,words){
+  spellingState={stage,words:words.map(x=>({...x})),values:{},checked:false,wrong:[]};
+  renderSpelling();area.classList.remove('hidden');area.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderSpelling(){
+  const st=spellingState, stageNames=['Completa le lettere mancanti','Riordina le lettere','Scrivi la professione'];
+  const wrongCount=st.wrong.length;
+  area.innerHTML=`<div class="exercise-top"><div><p class="eyebrow">SPELLING TRAINER · PROFESSIONI</p><h2>${stageNames[st.stage]}</h2><p>${st.stage===0?'Completa la parola: sono visibili la prima e l’ultima lettera.':st.stage===1?'Le lettere di ogni parola sono mescolate. Ricostruisci la professione.':'Leggi la descrizione e scrivi la professione completa.'}</p></div><button class="button secondary" id="closeSpelling">Torna agli argomenti</button></div>
+  <div class="progress"><span style="width:${st.checked?100:0}%"></span></div><p>${st.words.length} professioni da esercitare</p>
+  ${st.words.map((w,i)=>`<section class="question spelling-question"><h3>${i+1}. ${esc(st.stage===2?w.clue:wordPrompt(w.word,st.stage))}</h3><label class="spelling-label" for="spell${i}">Scrivi la professione in inglese</label><input class="spelling-input" id="spell${i}" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Scrivi qui..." value="${esc(st.values[i]||'')}" ${st.checked?'disabled':''}>${st.checked?`<div class="feedback ${normalizeWord(st.values[i])===w.word?'good':'bad'}"><strong>${normalizeWord(st.values[i])===w.word?'Corretto!':'Da correggere: '+esc(w.word)}</strong>${normalizeWord(st.values[i])===w.word?'Ottimo: hai scritto correttamente la professione.':'Osserva bene la sequenza delle lettere e prova a riscriverla.'}</div>`:''}</section>`).join('')}
+  <div class="actions">${st.checked?`<div class="score">${st.words.length-wrongCount} / ${st.words.length} corrette</div><button class="button" id="retryWrong" ${wrongCount?'':'disabled'}>Riprova le ${wrongCount} parole sbagliate</button>${st.stage<2?'<button class="button secondary" id="nextSpelling">Passa alla fase successiva</button>':'<button class="button secondary" id="finishSpelling">Termina allenamento</button>'}<button class="button secondary" id="printSpelling">Stampa risultato</button>`:`<button class="button" id="checkSpelling">Correggi risposte</button><button class="button secondary" id="clearSpelling">Azzera risposte</button>`}</div>`;
+  document.getElementById('closeSpelling').addEventListener('click',()=>{area.classList.add('hidden');grid.scrollIntoView({behavior:'smooth'});});
+  if(!st.checked){
+    st.words.forEach((_,i)=>document.getElementById('spell'+i).addEventListener('input',e=>st.values[i]=e.target.value));
+    document.getElementById('checkSpelling').addEventListener('click',()=>{
+      st.words.forEach((w,i)=>{if(normalizeWord(st.values[i])!==w.word)st.wrong.push(w);});
+      st.checked=true;
+      const results=getResults();results.push({topic:'Spelling Trainer – Professioni ('+stageNames[st.stage]+')',level:st.stage+1,total:st.words.length,errors:st.wrong.length,correct:st.words.length-st.wrong.length,date:new Date().toLocaleString('it-IT')});
+      try{localStorage.setItem(RESULTS_KEY,JSON.stringify(results));}catch(e){}
+      renderSpelling();
+    });
+    document.getElementById('clearSpelling').addEventListener('click',()=>{st.values={};renderSpelling();});
+  }else{
+    document.getElementById('retryWrong').addEventListener('click',()=>{if(st.wrong.length)startSpelling(st.stage,st.wrong);});
+    const next=document.getElementById('nextSpelling');if(next)next.addEventListener('click',()=>startSpelling(st.stage+1,JOB_WORDS));
+    const finish=document.getElementById('finishSpelling');if(finish)finish.addEventListener('click',()=>{area.classList.add('hidden');grid.scrollIntoView({behavior:'smooth'});});
+    document.getElementById('printSpelling').addEventListener('click',()=>{document.body.classList.add('printing-spelling');window.print();});
+  }
+}
+
 function renderExercise(done){
   const {topic,level,questions}=current;
   const count=Object.keys(answers).length;
@@ -30,7 +99,7 @@ function renderExercise(done){
     <div class="exercise-top"><div><p class="eyebrow">ESERCIZIO GUIDATO · LIVELLO ${level+1}</p><h2>${esc(topic.title)}</h2><p>${esc(topic.desc)}</p></div><button class="button secondary" id="closeExercise">Torna agli argomenti</button></div>
     <div class="progress" aria-label="Progresso"><span style="width:${done?100:count/questions.length*100}%"></span></div>
     <p>${done?'Esercizio completato. Ecco la correzione.':`Domande completate: ${count} di ${questions.length}`}</p>
-    ${done?`<div class="score">${score} / ${questions.length} risposte corrette</div><p>${score===questions.length?'Ottimo lavoro!':score>=3?'Buon lavoro: rivedi le spiegazioni delle risposte errate.':'Rileggi le regole e riprova con calma.'}</p>`:''}
+    ${done?`<div class="score">${score} / ${questions.length} risposte corrette</div><p>${score===questions.length?'Ottimo lavoro!':score>=3?'Buon lavoro: rivedi le spiegazioni delle risposte errate.':'Rileggi le regole e riprova con calma.'}</p>${renderResultsReport()}`:''}
     ${questions.map((q,i)=>`
       <section class="question">
         <h3>${i+1}. ${esc(q.q)}</h3>
@@ -43,7 +112,7 @@ function renderExercise(done){
         ${done?`<div class="feedback ${answers[i]===q.correct?'good':'bad'}"><strong>${answers[i]===q.correct?'Risposta corretta':'Risposta non corretta · Soluzione: '+letters[q.correct]+'. '+esc(q.options[q.correct])}</strong>${esc(q.rule)}</div>`:''}
       </section>`).join('')}
     <div class="actions">
-      ${done?`<button class="button" id="retry">Ripeti questo esercizio</button><button class="button secondary" id="next">Livello successivo</button><button class="button secondary" id="print">Stampa scheda</button>`:`<button class="button" id="submit" ${count!==questions.length?'disabled':''}>Correggi esercizio</button><button class="button secondary" id="reset">Azzera risposte</button>`}
+      ${done?`<button class="button" id="retry">Ripeti questo esercizio</button><button class="button secondary" id="next">Livello successivo</button><button class="button secondary" id="print">Stampa esito</button>`:`<button class="button" id="submit" ${count!==questions.length?'disabled':''}>Correggi esercizio</button><button class="button secondary" id="reset">Azzera risposte</button>`}
     </div>`;
   document.getElementById('closeExercise').addEventListener('click',()=>{area.classList.add('hidden');grid.scrollIntoView({behavior:'smooth'});});
   if(!done){
@@ -51,7 +120,7 @@ function renderExercise(done){
       const idx=Number(e.target.name.slice(1));answers[idx]=Number(e.target.value);renderExercise(false);
       const target=area.querySelectorAll('.question')[idx];target.scrollIntoView({block:'nearest'});
     }));
-    document.getElementById('submit').addEventListener('click',()=>renderExercise(true));
+    document.getElementById('submit').addEventListener('click',()=>{saveResult();renderExercise(true);});
     document.getElementById('reset').addEventListener('click',()=>{answers={};renderExercise(false);});
   }else{
     document.getElementById('retry').addEventListener('click',()=>{answers={};renderExercise(false);});
@@ -59,9 +128,10 @@ function renderExercise(done){
       if(level<2)start(topic.id,level+1);
       else {area.classList.add('hidden');grid.scrollIntoView({behavior:'smooth'});}
     });
-    document.getElementById('print').addEventListener('click',()=>window.print());
+    document.getElementById('print').addEventListener('click',()=>{document.body.classList.add('printing-results');window.print();});
   }
 }
 document.getElementById('printAll').addEventListener('click',()=>window.print());
 renderTopics();
 })();
+window.addEventListener('afterprint',()=>{document.body.classList.remove('printing-results');document.body.classList.remove('printing-spelling');});

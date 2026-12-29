@@ -46,3 +46,19 @@ h2{margin:.1em 0 .45em;font-size:1.35rem}
 footer{padding:22px 0 45px;color:var(--muted);font-size:.85rem}
 @media(max-width:600px){.section-heading{align-items:flex-start;flex-direction:column}.panel{padding:17px}.site-header{padding:30px 0}}
 @media print{body{background:#fff}.site-header{background:#fff;color:#000;padding:0}.site-header p{color:#333}.intro,.section-heading,.topic-grid,footer,.actions{display:none!important}.wrap{width:100%}.panel{box-shadow:none;border:0;padding:0}.exercise{display:block!important}.option{break-inside:avoid}.feedback{display:none!important}}
+
+.results-report{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fbfcff}
+.results-report h2{margin:0 0 14px}
+.results-report h3{margin:20px 0 8px;font-size:1rem}
+.report-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.report-stats div{padding:12px;background:#eef3fb;border-radius:9px;display:flex;flex-direction:column}
+.report-stats strong{font-size:1.55rem}
+.report-stats span,.report-footnote{font-size:.85rem;color:var(--muted)}
+.results-report table{width:100%;border-collapse:collapse;font-size:.9rem}
+.results-report th,.results-report td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+@media print{body.printing-results *{visibility:hidden!important}body.printing-results #resultsReport,body.printing-results #resultsReport *{visibility:visible!important}body.printing-results #resultsReport{position:absolute;left:0;top:0;width:100%;margin:0;padding:0;border:0;background:#fff}body.printing-results .report-stats div{border:1px solid #bbb;background:#fff}body.printing-results .results-report table{font-size:11pt}}
+.spelling-launch{width:100%;margin-top:4px}
+.spelling-label{display:block;font-size:.88rem;font-weight:650;margin:8px 0 5px}
+.spelling-input{width:100%;max-width:440px;padding:12px 13px;border:1px solid #b9c4d4;border-radius:9px;font:inherit;font-size:1rem}
+.spelling-input:focus{outline:3px solid #d8e6ff;border-color:var(--blue)}
+@media print{body.printing-spelling *{visibility:hidden!important}body.printing-spelling #exercise,body.printing-spelling #exercise *{visibility:visible!important}body.printing-spelling #exercise{position:absolute;left:0;top:0;width:100%;margin:0;padding:0;border:0;box-shadow:none}body.printing-spelling .actions,body.printing-spelling #closeSpelling{display:none!important}}

@@ -1631,6 +1631,658 @@ window.EXERCISE_DATA = {
           }
         ]
       ]
+    },
+    {
+      "id": "present-simple",
+      "title": "Present Simple",
+      "desc": "Abitudini, routine, fatti generali e forme affermative, negative e interrogative.",
+      "levels": [
+        [
+          {
+            "q": "Every morning, Mark ___ breakfast at seven.",
+            "options": [
+              "has",
+              "is having",
+              "have"
+            ],
+            "correct": 0,
+            "rule": "EVERY MORNING indica un'abitudine: si usa il Present Simple. Con HE/SHE/IT si aggiunge -s o -es."
+          },
+          {
+            "q": "My friends ___ to school by bus.",
+            "options": [
+              "go",
+              "goes",
+              "are going"
+            ],
+            "correct": 0,
+            "rule": "Con THEY si usa la forma base del verbo: go. La frase descrive un'abitudine."
+          },
+          {
+            "q": "___ your sister play tennis?",
+            "options": [
+              "Does",
+              "Do",
+              "Is"
+            ],
+            "correct": 0,
+            "rule": "Nelle domande al Present Simple con HE/SHE/IT si usa DOES + soggetto + verbo base."
+          },
+          {
+            "q": "Tom ___ like coffee.",
+            "options": [
+              "doesn't",
+              "don't",
+              "isn't"
+            ],
+            "correct": 0,
+            "rule": "La forma negativa con HE/SHE/IT è DOESN'T + verbo base."
+          },
+          {
+            "q": "Water ___ at 100 degrees Celsius.",
+            "options": [
+              "boils",
+              "is boiling",
+              "boil"
+            ],
+            "correct": 0,
+            "rule": "Per fatti generali e verità scientifiche si usa il Present Simple. Con IT: boils."
+          }
+        ],
+        [
+          {
+            "q": "How often ___ you visit your grandparents?",
+            "options": [
+              "do",
+              "does",
+              "are"
+            ],
+            "correct": 0,
+            "rule": "HOW OFTEN chiede la frequenza. Con YOU si usa DO."
+          },
+          {
+            "q": "Sarah ___ her room every Saturday.",
+            "options": [
+              "tidies",
+              "tidy",
+              "is tidy"
+            ],
+            "correct": 0,
+            "rule": "EVERY SATURDAY indica un'abitudine. TIDY diventa TIDIES alla terza persona singolare."
+          },
+          {
+            "q": "The bus ___ at 8:15 every day.",
+            "options": [
+              "leaves",
+              "is leaving",
+              "leave"
+            ],
+            "correct": 0,
+            "rule": "Gli orari e le routine si esprimono con il Present Simple. LEAVE alla terza persona: leaves."
+          },
+          {
+            "q": "We ___ watch TV during the week.",
+            "options": [
+              "don't",
+              "doesn't",
+              "aren't"
+            ],
+            "correct": 0,
+            "rule": "Con WE la negazione è DON'T + verbo base."
+          },
+          {
+            "q": "___ your teacher speak English?",
+            "options": [
+              "Does",
+              "Do",
+              "Is"
+            ],
+            "correct": 0,
+            "rule": "Con YOUR TEACHER (he/she) si usa DOES. Il verbo speak resta alla forma base."
+          }
+        ],
+        [
+          {
+            "q": "My brother usually ___ his homework after dinner.",
+            "options": [
+              "does",
+              "do",
+              "is doing"
+            ],
+            "correct": 0,
+            "rule": "USUALLY indica una routine. DO alla terza persona diventa DOES."
+          },
+          {
+            "q": "Where ___ this scientist work?",
+            "options": [
+              "does",
+              "do",
+              "is"
+            ],
+            "correct": 0,
+            "rule": "Con THIS SCIENTIST (he/she) si usa DOES nelle domande."
+          },
+          {
+            "q": "A good journalist ___ the facts before writing an article.",
+            "options": [
+              "checks",
+              "check",
+              "is checking"
+            ],
+            "correct": 0,
+            "rule": "Si parla di una pratica generale. Con HE/SHE/IT si aggiunge -s: checks."
+          },
+          {
+            "q": "I ___ understand this question.",
+            "options": [
+              "don't",
+              "doesn't",
+              "am not"
+            ],
+            "correct": 0,
+            "rule": "Con I la forma negativa è DON'T + verbo base."
+          },
+          {
+            "q": "What time ___ the shops close?",
+            "options": [
+              "do",
+              "does",
+              "are"
+            ],
+            "correct": 0,
+            "rule": "THE SHOPS è plurale: si usa DO + soggetto + verbo base."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "present-continuous",
+      "title": "Present Continuous",
+      "desc": "Azioni in corso adesso e situazioni temporanee: am/is/are + verbo in -ing.",
+      "levels": [
+        [
+          {
+            "q": "Look! The children ___ in the garden.",
+            "options": [
+              "are playing",
+              "play",
+              "plays"
+            ],
+            "correct": 0,
+            "rule": "LOOK! segnala un'azione che sta accadendo adesso: Present Continuous (am/is/are + -ing)."
+          },
+          {
+            "q": "I ___ my homework at the moment.",
+            "options": [
+              "am doing",
+              "do",
+              "does"
+            ],
+            "correct": 0,
+            "rule": "AT THE MOMENT indica un'azione in corso: am + doing."
+          },
+          {
+            "q": "She ___ a shower right now.",
+            "options": [
+              "isn't taking",
+              "doesn't taking",
+              "not takes"
+            ],
+            "correct": 0,
+            "rule": "La negazione del Present Continuous è isn't/aren't/am not + verbo in -ing."
+          },
+          {
+            "q": "___ they ___ football now?",
+            "options": [
+              "Are / playing",
+              "Do / playing",
+              "Are / play"
+            ],
+            "correct": 0,
+            "rule": "Domanda al Present Continuous: ARE + soggetto + verbo in -ing."
+          },
+          {
+            "q": "Be quiet! The baby ___.",
+            "options": [
+              "is sleeping",
+              "sleeps",
+              "sleep"
+            ],
+            "correct": 0,
+            "rule": "BE QUIET! e il contesto indicano un'azione in corso: is sleeping."
+          }
+        ],
+        [
+          {
+            "q": "Why ___ you ___ a coat? It's warm!",
+            "options": [
+              "are / wearing",
+              "do / wearing",
+              "are / wear"
+            ],
+            "correct": 0,
+            "rule": "La domanda al Present Continuous usa ARE + soggetto + verbo in -ing."
+          },
+          {
+            "q": "My father ___ today; he is at home.",
+            "options": [
+              "isn't working",
+              "doesn't working",
+              "not work"
+            ],
+            "correct": 0,
+            "rule": "Per un'azione/non attività temporanea di oggi si usa isn't + verbo in -ing."
+          },
+          {
+            "q": "Listen! Someone ___ at the door.",
+            "options": [
+              "is knocking",
+              "knocks",
+              "knock"
+            ],
+            "correct": 0,
+            "rule": "LISTEN! richiama un'azione che sta succedendo proprio ora."
+          },
+          {
+            "q": "We ___ for the bus at the moment.",
+            "options": [
+              "are waiting",
+              "wait",
+              "is waiting"
+            ],
+            "correct": 0,
+            "rule": "Con WE si usa ARE + verbo in -ing."
+          },
+          {
+            "q": "What ___ Anna ___ now?",
+            "options": [
+              "is / reading",
+              "does / reading",
+              "is / read"
+            ],
+            "correct": 0,
+            "rule": "Domanda: IS + Anna + verbo in -ing."
+          }
+        ],
+        [
+          {
+            "q": "This week, I ___ with my cousin because my room is being painted.",
+            "options": [
+              "am staying",
+              "stay",
+              "stays"
+            ],
+            "correct": 0,
+            "rule": "THIS WEEK indica una situazione temporanea: Present Continuous."
+          },
+          {
+            "q": "The engineers ___ a new bridge at the moment.",
+            "options": [
+              "are designing",
+              "designs",
+              "design"
+            ],
+            "correct": 0,
+            "rule": "AT THE MOMENT indica un'attività in corso. Con THE ENGINEERS si usa ARE."
+          },
+          {
+            "q": "He ___ TV now; he is studying.",
+            "options": [
+              "isn't watching",
+              "doesn't watching",
+              "not watches"
+            ],
+            "correct": 0,
+            "rule": "La negazione al Present Continuous: isn't + watching."
+          },
+          {
+            "q": "___ your friends ___ dinner right now?",
+            "options": [
+              "Are / having",
+              "Do / having",
+              "Are / have"
+            ],
+            "correct": 0,
+            "rule": "Domanda al Present Continuous: Are + soggetto plurale + verbo in -ing."
+          },
+          {
+            "q": "I usually walk to work, but today I ___ the train.",
+            "options": [
+              "am taking",
+              "take",
+              "takes"
+            ],
+            "correct": 0,
+            "rule": "TODAY contrapposto a USUALLY indica una situazione temporanea: Present Continuous."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "present-simple-vs-continuous",
+      "title": "Present Simple vs Present Continuous",
+      "desc": "Impara a distinguere abitudini e fatti generali dalle azioni in corso o temporanee.",
+      "levels": [
+        [
+          {
+            "q": "Every Sunday, Laura ___ her grandparents.",
+            "options": [
+              "visits",
+              "is visiting",
+              "visit"
+            ],
+            "correct": 0,
+            "rule": "EVERY SUNDAY indica un'abitudine: Present Simple."
+          },
+          {
+            "q": "Be careful! The dog ___.",
+            "options": [
+              "is running",
+              "runs",
+              "run"
+            ],
+            "correct": 0,
+            "rule": "BE CAREFUL! segnala un'azione in corso: Present Continuous."
+          },
+          {
+            "q": "My uncle ___ in a hospital. He is a doctor.",
+            "options": [
+              "works",
+              "is working",
+              "work"
+            ],
+            "correct": 0,
+            "rule": "Il luogo di lavoro descritto come informazione abituale usa il Present Simple."
+          },
+          {
+            "q": "We ___ lunch right now.",
+            "options": [
+              "are having",
+              "have",
+              "has"
+            ],
+            "correct": 0,
+            "rule": "RIGHT NOW indica un'azione in corso: Present Continuous."
+          },
+          {
+            "q": "___ he usually ___ to work by car?",
+            "options": [
+              "Does / go",
+              "Is / going",
+              "Do / goes"
+            ],
+            "correct": 0,
+            "rule": "USUALLY indica un'abitudine. Domanda Present Simple: Does + soggetto + forma base."
+          }
+        ],
+        [
+          {
+            "q": "I can't talk now. I ___.",
+            "options": [
+              "am studying",
+              "study",
+              "studies"
+            ],
+            "correct": 0,
+            "rule": "NOW e il contesto indicano un'azione in corso: Present Continuous."
+          },
+          {
+            "q": "A firefighter ___ people in dangerous situations.",
+            "options": [
+              "helps",
+              "is helping",
+              "help"
+            ],
+            "correct": 0,
+            "rule": "Descrive una caratteristica generale della professione: Present Simple."
+          },
+          {
+            "q": "Why ___ you ___ my phone? Give it back!",
+            "options": [
+              "are / using",
+              "do / using",
+              "are / use"
+            ],
+            "correct": 0,
+            "rule": "L'azione sta avvenendo adesso: domanda al Present Continuous."
+          },
+          {
+            "q": "My sister never ___ coffee.",
+            "options": [
+              "drinks",
+              "is drinking",
+              "drink"
+            ],
+            "correct": 0,
+            "rule": "NEVER indica una frequenza/abitudine: Present Simple. Con SHE: drinks."
+          },
+          {
+            "q": "They ___ in London this month, but they usually live in Rome.",
+            "options": [
+              "are staying",
+              "stay",
+              "stays"
+            ],
+            "correct": 0,
+            "rule": "THIS MONTH indica una situazione temporanea: Present Continuous."
+          }
+        ],
+        [
+          {
+            "q": "The journalist usually ___ articles in the morning, but today she ___ an interview.",
+            "options": [
+              "writes / is doing",
+              "is writing / does",
+              "write / is do"
+            ],
+            "correct": 0,
+            "rule": "USUALLY richiede Present Simple (writes); TODAY descrive un'attività in corso/temporanea (is doing)."
+          },
+          {
+            "q": "I ___ what you mean. Can you explain it?",
+            "options": [
+              "don't understand",
+              "am not understanding",
+              "doesn't understand"
+            ],
+            "correct": 0,
+            "rule": "UNDERSTAND è normalmente un verbo di stato: si usa il Present Simple, anche se il significato riguarda il momento attuale."
+          },
+          {
+            "q": "The workers ___ a new factory this week.",
+            "options": [
+              "are building",
+              "builds",
+              "build"
+            ],
+            "correct": 0,
+            "rule": "THIS WEEK indica un'attività temporanea in corso: Present Continuous."
+          },
+          {
+            "q": "How often ___ your brother ___ his room?",
+            "options": [
+              "does / clean",
+              "is / cleaning",
+              "do / cleans"
+            ],
+            "correct": 0,
+            "rule": "HOW OFTEN chiede la frequenza: Present Simple con DOES + forma base."
+          },
+          {
+            "q": "The waiter ___ the customers now, while the waitress ___ the tables.",
+            "options": [
+              "is serving / is cleaning",
+              "serves / cleans",
+              "serve / is clean"
+            ],
+            "correct": 0,
+            "rule": "NOW indica due azioni in corso: Present Continuous per entrambe."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "jobs-and-professions",
+      "title": "Jobs and Professions",
+      "desc": "Riconosci le professioni attraverso descrizioni, luoghi di lavoro, strumenti e attività.",
+      "levels": [
+        [
+          {
+            "q": "A person who puts out fires and rescues people is a ___.",
+            "options": [
+              "firefighter",
+              "police officer",
+              "doctor"
+            ],
+            "correct": 0,
+            "rule": "FIREFIGHTER significa vigile del fuoco: spegne gli incendi e soccorre le persone."
+          },
+          {
+            "q": "A person who repairs taps, pipes and toilets is a ___.",
+            "options": [
+              "plumber",
+              "engineer",
+              "factory worker"
+            ],
+            "correct": 0,
+            "rule": "PLUMBER è l'idraulico: ripara tubi, rubinetti e impianti idraulici."
+          },
+          {
+            "q": "A person who examines patients and treats illnesses is a ___.",
+            "options": [
+              "doctor",
+              "lawyer",
+              "scientist"
+            ],
+            "correct": 0,
+            "rule": "DOCTOR significa medico: visita e cura i pazienti."
+          },
+          {
+            "q": "A person who cuts and styles people's hair is a ___.",
+            "options": [
+              "hairdresser",
+              "waitress",
+              "journalist"
+            ],
+            "correct": 0,
+            "rule": "HAIRDRESSER è il parrucchiere/la parrucchiera."
+          },
+          {
+            "q": "A person who serves customers in a restaurant is a ___.",
+            "options": [
+              "waiter or waitress",
+              "office worker",
+              "police officer"
+            ],
+            "correct": 0,
+            "rule": "WAITER è il cameriere; WAITRESS è la cameriera. Entrambi servono i clienti al ristorante."
+          }
+        ],
+        [
+          {
+            "q": "A person who writes news stories and interviews people is a ___.",
+            "options": [
+              "journalist",
+              "lawyer",
+              "scientist"
+            ],
+            "correct": 0,
+            "rule": "JOURNALIST significa giornalista: scrive notizie e realizza interviste."
+          },
+          {
+            "q": "A person who designs bridges, machines or technical systems is an ___.",
+            "options": [
+              "engineer",
+              "factory worker",
+              "plumber"
+            ],
+            "correct": 0,
+            "rule": "ENGINEER è l'ingegnere: progetta strutture, macchine e sistemi."
+          },
+          {
+            "q": "A person who represents clients in court and gives legal advice is a ___.",
+            "options": [
+              "lawyer",
+              "police officer",
+              "doctor"
+            ],
+            "correct": 0,
+            "rule": "LAWYER significa avvocato: offre consulenza legale e rappresenta i clienti."
+          },
+          {
+            "q": "A person who works at a desk and deals with documents and emails is an ___.",
+            "options": [
+              "office worker",
+              "scientist",
+              "waiter"
+            ],
+            "correct": 0,
+            "rule": "OFFICE WORKER è un impiegato/una persona che lavora in ufficio."
+          },
+          {
+            "q": "A person who works in a factory, helping to make products, is a ___.",
+            "options": [
+              "factory worker",
+              "hairdresser",
+              "firefighter"
+            ],
+            "correct": 0,
+            "rule": "FACTORY WORKER significa operaio/operaia di fabbrica."
+          }
+        ],
+        [
+          {
+            "q": "A person who carries out experiments and studies how the world works is a ___.",
+            "options": [
+              "scientist",
+              "journalist",
+              "plumber"
+            ],
+            "correct": 0,
+            "rule": "SCIENTIST significa scienziato/scienziata: svolge ricerche ed esperimenti."
+          },
+          {
+            "q": "A woman who serves food and drinks in a café is a ___.",
+            "options": [
+              "waitress",
+              "waiter",
+              "hairdresser"
+            ],
+            "correct": 0,
+            "rule": "WAITRESS è la forma femminile; WAITER è la forma maschile."
+          },
+          {
+            "q": "A man who serves food and drinks in a restaurant is a ___.",
+            "options": [
+              "waiter",
+              "waitress",
+              "lawyer"
+            ],
+            "correct": 0,
+            "rule": "WAITER è la forma maschile; WAITRESS è la forma femminile."
+          },
+          {
+            "q": "A person who protects the public, investigates crimes and can arrest criminals is a ___.",
+            "options": [
+              "police officer",
+              "firefighter",
+              "engineer"
+            ],
+            "correct": 0,
+            "rule": "POLICE OFFICER significa agente di polizia."
+          },
+          {
+            "q": "Which job is most likely to involve working with pipes and a wrench?",
+            "options": [
+              "plumber",
+              "scientist",
+              "journalist"
+            ],
+            "correct": 0,
+            "rule": "Un PLUMBER lavora su tubi e impianti idraulici; una chiave inglese è uno strumento tipico di questo lavoro."
+          }
+        ]
+      ]
     }
   ]
 };
