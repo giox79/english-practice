@@ -2283,6 +2283,169 @@ window.EXERCISE_DATA = {
           }
         ]
       ]
+    },
+    {
+      "id": "find-the-error",
+      "title": "Trova l'errore",
+      "desc": "Decidi se ogni frase è corretta oppure contiene un errore. Dopo la consegna trovi la correzione e la regola grammaticale.",
+      "levels": [
+        [
+          {
+            "q": "Frase con errore: ‘Did she went to school yesterday?’ Scegli la correzione.",
+            "options": [
+              "Did she go to school yesterday?",
+              "Does she went to school yesterday?",
+              "Did she goes to school yesterday?"
+            ],
+            "correct": 0,
+            "rule": "Dopo DID il verbo principale resta sempre alla forma base: go, non went o goes."
+          },
+          {
+            "q": "Frase con errore: ‘He didn't watched the match.’ Scegli la correzione.",
+            "options": [
+              "He didn't watch the match.",
+              "He doesn't watched the match.",
+              "He didn't watches the match."
+            ],
+            "correct": 0,
+            "rule": "DIDN'T è già il segnale del passato: dopo si usa la forma base watch."
+          },
+          {
+            "q": "Frase con errore: ‘Where did they played?’ Scegli la correzione.",
+            "options": [
+              "Where did they play?",
+              "Where do they played?",
+              "Where did they plays?"
+            ],
+            "correct": 0,
+            "rule": "Nelle domande al Past Simple: did + soggetto + verbo base."
+          },
+          {
+            "q": "Frase con errore: ‘I didn't saw him.’ Scegli la correzione.",
+            "options": [
+              "I didn't see him.",
+              "I don't saw him.",
+              "I didn't seen him."
+            ],
+            "correct": 0,
+            "rule": "Anche con i verbi irregolari, dopo didn't si usa la forma base: see."
+          },
+          {
+            "q": "Frase con errore: ‘Did your friend bought a new phone?’ Scegli la correzione.",
+            "options": [
+              "Did your friend buy a new phone?",
+              "Did your friend buys a new phone?",
+              "Does your friend bought a new phone?"
+            ],
+            "correct": 0,
+            "rule": "DID + soggetto + forma base: buy. Bought si usa nelle frasi affermative."
+          }
+        ],
+        [
+          {
+            "q": "Frase con errore: ‘She don't like maths.’ Scegli la correzione.",
+            "options": [
+              "She doesn't like maths.",
+              "She don't likes maths.",
+              "She isn't like maths."
+            ],
+            "correct": 0,
+            "rule": "Con he/she/it si usa DOESN'T. Dopo doesn't il verbo resta alla forma base."
+          },
+          {
+            "q": "Frase con errore: ‘Does he plays basketball?’ Scegli la correzione.",
+            "options": [
+              "Does he play basketball?",
+              "Do he play basketball?",
+              "Does he played basketball?"
+            ],
+            "correct": 0,
+            "rule": "Nelle domande con DOES, il verbo principale non prende -s: play."
+          },
+          {
+            "q": "Frase con errore: ‘My friends doesn't live here.’ Scegli la correzione.",
+            "options": [
+              "My friends don't live here.",
+              "My friends doesn't lives here.",
+              "My friends aren't live here."
+            ],
+            "correct": 0,
+            "rule": "Con soggetto plurale (my friends) si usa DON'T."
+          },
+          {
+            "q": "Frase con errore: ‘Do Anna work on Saturdays?’ Scegli la correzione.",
+            "options": [
+              "Does Anna work on Saturdays?",
+              "Does Anna works on Saturdays?",
+              "Do Anna works on Saturdays?"
+            ],
+            "correct": 0,
+            "rule": "Anna = she: nelle domande al Present Simple si usa DOES + verbo base."
+          },
+          {
+            "q": "Frase con errore: ‘He doesn't goes to the gym.’ Scegli la correzione.",
+            "options": [
+              "He doesn't go to the gym.",
+              "He don't go to the gym.",
+              "He doesn't going to the gym."
+            ],
+            "correct": 0,
+            "rule": "La -s della terza persona è assorbita da DOESN'T: go, non goes."
+          }
+        ],
+        [
+          {
+            "q": "Frase con errore: ‘They was playing football.’ Scegli la correzione.",
+            "options": [
+              "They were playing football.",
+              "They did playing football.",
+              "They was play football."
+            ],
+            "correct": 0,
+            "rule": "Con they si usa WERE + verbo in -ing nel Past Continuous."
+          },
+          {
+            "q": "Frase con errore: ‘She are watching TV now.’ Scegli la correzione.",
+            "options": [
+              "She is watching TV now.",
+              "She am watching TV now.",
+              "She watching TV now."
+            ],
+            "correct": 0,
+            "rule": "Con she si usa IS + verbo in -ing nel Present Continuous."
+          },
+          {
+            "q": "Frase con errore: ‘You should to study more.’ Scegli la correzione.",
+            "options": [
+              "You should study more.",
+              "You should studying more.",
+              "You should studied more."
+            ],
+            "correct": 0,
+            "rule": "Dopo SHOULD si usa la forma base del verbo, senza to."
+          },
+          {
+            "q": "Frase con errore: ‘He going to visit London.’ Scegli la correzione.",
+            "options": [
+              "He is going to visit London.",
+              "He are going to visit London.",
+              "He going visit London."
+            ],
+            "correct": 0,
+            "rule": "La struttura be going to richiede am/is/are prima di going to."
+          },
+          {
+            "q": "Frase con errore: ‘I am usually play tennis on Fridays.’ Scegli la correzione.",
+            "options": [
+              "I usually play tennis on Fridays.",
+              "I usually playing tennis on Fridays.",
+              "I am usually plays tennis on Fridays."
+            ],
+            "correct": 0,
+            "rule": "Usually indica un'abitudine: si usa il Present Simple, non am/is/are + verbo."
+          }
+        ]
+      ]
     }
   ]
 };

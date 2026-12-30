@@ -38,11 +38,12 @@ function renderTopics(){
     <article class="topic-card">
       <h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p>
       <div class="levels">
-        ${[0,1,2].map((n)=>`<button class="button level-button" data-topic="${t.id}" data-level="${n}">Livello ${n+1}</button>`).join('')}
+        ${t.id==='find-the-error'?'<button class="button level-button" data-mixed-errors="true">Inizia esercizio</button>':[0,1,2].map((n)=>`<button class="button level-button" data-topic="${t.id}" data-level="${n}">Livello ${n+1}</button>`).join('')}
       </div>
       ${t.id==='jobs-and-professions'?'<button class="button secondary spelling-launch" type="button">Allenamento spelling: scrivi le professioni</button>':''}
     </article>`).join('');
   grid.querySelectorAll('button[data-topic]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.topic,Number(b.dataset.level))));
+  const mixedButton=grid.querySelector('[data-mixed-errors]');if(mixedButton)mixedButton.addEventListener('click',()=>startMixedErrors());
   const spellingButton=grid.querySelector('.spelling-launch');
   if(spellingButton)spellingButton.addEventListener('click',()=>startSpelling(0,JOB_WORDS));
 }
@@ -89,6 +90,45 @@ function renderSpelling(){
     const finish=document.getElementById('finishSpelling');if(finish)finish.addEventListener('click',()=>{area.classList.add('hidden');grid.scrollIntoView({behavior:'smooth'});});
     document.getElementById('printSpelling').addEventListener('click',()=>{document.body.classList.add('printing-spelling');window.print();});
   }
+}
+
+
+const MIXED_ERROR_LEVELS=[
+[
+ {sentence:'Did you watch the film yesterday?',correct:true,rule:'Past Simple – domanda: DID + soggetto + verbo alla forma base. “Watch” è già alla forma base.'},
+ {sentence:'She didn’t went to school on Monday.',correct:false,fix:'She didn’t go to school on Monday.',rule:'Past Simple – negativa: DIDN’T + verbo alla forma base. Dopo didn’t non si usa il passato “went”, ma “go”.'},
+ {sentence:'Does Marco play basketball?',correct:true,rule:'Present Simple – domanda: con he/she/it si usa DOES + verbo alla forma base. “Play” non prende -s.'},
+ {sentence:'My friends doesn’t like maths.',correct:false,fix:'My friends don’t like maths.',rule:'Present Simple – negativa: con un soggetto plurale si usa DON’T. DOESN’T si usa con he/she/it.'},
+ {sentence:'Did Anna see the teacher?',correct:true,rule:'Past Simple – domanda: DID + soggetto + forma base. “See” è la forma base; “saw” si usa nelle affermative al passato.'}
+],
+[
+ {sentence:'He doesn’t work on Sundays.',correct:true,rule:'Present Simple – negativa: DOESN’T + verbo alla forma base. “Work” è corretto: la -s non si aggiunge dopo doesn’t.'},
+ {sentence:'Where did they played football?',correct:false,fix:'Where did they play football?',rule:'Past Simple – domanda: DID + soggetto + verbo alla forma base. Dopo did non si usa “played”.'},
+ {sentence:'Do your sister like music?',correct:false,fix:'Does your sister like music?',rule:'Present Simple – domanda: “your sister” equivale a she, quindi si usa DOES. Il verbo resta alla forma base: like.'},
+ {sentence:'I didn’t see him yesterday.',correct:true,rule:'Past Simple – negativa: DIDN’T + forma base. “See” è corretto anche se è un verbo irregolare; non si usa “saw”.'},
+ {sentence:'Does he goes to the gym?',correct:false,fix:'Does he go to the gym?',rule:'Present Simple – domanda: dopo DOES il verbo è sempre alla forma base. La -s è già contenuta in does, quindi si scrive “go”.'}
+],
+[
+ {sentence:'Did your friend buy a new phone?',correct:true,rule:'Past Simple – domanda: DID + soggetto + forma base. “Buy” è corretto; “bought” si usa nella frase affermativa.'},
+ {sentence:'She don’t understand the question.',correct:false,fix:'She doesn’t understand the question.',rule:'Present Simple – negativa: con she si usa DOESN’T + forma base. “Don’t” si usa con I/you/we/they.'},
+ {sentence:'Why didn’t you call me?',correct:true,rule:'Past Simple – domanda negativa: DIDN’T + soggetto + forma base. “Call” è corretto e non va trasformato in “called”.'},
+ {sentence:'Does the students study English?',correct:false,fix:'Do the students study English?',rule:'Present Simple – domanda: “the students” è plurale, quindi si usa DO, non DOES. Il verbo resta alla forma base.'},
+ {sentence:'He didn’t have breakfast this morning.',correct:true,rule:'Past Simple – negativa: DIDN’T + forma base. “Have” è corretto; non si usa “had” dopo didn’t.'}
+]
+];
+let mixedState=null;
+function startMixedErrors(){mixedState={level:0,answers:{},done:false};renderMixedErrors();area.classList.remove('hidden');area.scrollIntoView({behavior:'smooth',block:'start'});}
+function renderMixedErrors(){
+ const st=mixedState,qs=MIXED_ERROR_LEVELS[st.level],count=Object.keys(st.answers).length,score=qs.filter((q,i)=>st.answers[i]===String(q.correct)).length;
+ const opts=[['true','La frase è corretta'],['false','La frase contiene un errore']];
+ area.innerHTML=`<div class="exercise-top"><div><p class="eyebrow">OSSERVA E RAGIONA · LIVELLO ${st.level+1}</p><h2>Frasi corrette o sbagliate?</h2><p>Alcune frasi sono corrette, altre contengono un errore. Per ogni frase decidi se è corretta oppure no. Non tutte devono essere corrette!</p></div><button class="button secondary" id="closeMixed">Torna agli argomenti</button></div>
+ <div class="progress"><span style="width:${st.done?100:count/qs.length*100}%"></span></div><p>${st.done?'Esercizio completato. Leggi con attenzione le regole.':`Frasi esaminate: ${count} di ${qs.length}`}</p>
+ ${st.done?`<div class="score">${score} / ${qs.length} risposte corrette</div>`:''}
+ ${qs.map((q,i)=>`<section class="question"><h3>${i+1}. “${esc(q.sentence)}”</h3><div class="options">${opts.map(([v,label])=>`<label class="option ${st.done?(String(q.correct)===v?'correct':(st.answers[i]===v?'incorrect':'')):''}"><input type="radio" name="m${i}" value="${v}" ${st.answers[i]===v?'checked':''} ${st.done?'disabled':''}><span>${label}</span></label>`).join('')}</div>${st.done?`<div class="feedback ${st.answers[i]===String(q.correct)?'good':'bad'}"><strong>${q.correct?'La frase è corretta.':'La frase contiene un errore.'}</strong>${!q.correct?`<p>Correzione: <strong>${esc(q.fix)}</strong></p>`:''}<p><strong>Regola:</strong> ${esc(q.rule)}</p></div>`:''}</section>`).join('')}
+ <div class="actions">${st.done?`<button class="button" id="retryMixed">Ripeti il livello</button><button class="button secondary" id="nextMixed" ${st.level===2?'disabled':''}>Livello successivo</button><button class="button secondary" id="printMixed">Stampa esito</button>`:`<button class="button" id="submitMixed" ${count!==qs.length?'disabled':''}>Consegna e leggi le soluzioni</button><button class="button secondary" id="resetMixed">Azzera risposte</button>`}</div>`;
+ document.getElementById('closeMixed').addEventListener('click',()=>{area.classList.add('hidden');grid.scrollIntoView({behavior:'smooth'});});
+ if(!st.done){area.querySelectorAll('input[type=radio]').forEach(el=>el.addEventListener('change',e=>{st.answers[Number(e.target.name.slice(1))]=e.target.value;renderMixedErrors();}));document.getElementById('submitMixed').addEventListener('click',()=>{st.done=true;const errors=qs.filter((q,i)=>st.answers[i]!==String(q.correct)).length;const rs=getResults();rs.push({topic:'Trova l’errore – frasi corrette e scorrette',level:st.level+1,total:qs.length,errors,correct:qs.length-errors,date:new Date().toLocaleString('it-IT')});try{localStorage.setItem(RESULTS_KEY,JSON.stringify(rs));}catch(e){}renderMixedErrors();});document.getElementById('resetMixed').addEventListener('click',()=>{st.answers={};renderMixedErrors();});}
+ else{document.getElementById('retryMixed').addEventListener('click',()=>{st.answers={};st.done=false;renderMixedErrors();});document.getElementById('nextMixed').addEventListener('click',()=>{if(st.level<2){st.level++;st.answers={};st.done=false;renderMixedErrors();}});document.getElementById('printMixed').addEventListener('click',()=>{document.body.classList.add('printing-results');window.print();});}
 }
 
 function renderExercise(done){
