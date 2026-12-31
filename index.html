@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Esercizi guidati di grammatica inglese con correzione e spiegazioni.">
 <title>English Practice</title>
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body>
 <header class="site-header">
@@ -19,22 +19,41 @@
   <section class="intro panel">
     <h2>Come funziona</h2>
     <ol>
-      <li>Scegli un argomento e un livello.</li>
+      <li>Scegli un argomento e un livello (puoi filtrare per categoria qui sotto).</li>
       <li>Completa tutte le 5 domande senza vedere le soluzioni.</li>
       <li>Premi <strong>Correggi esercizio</strong>: vedrai punteggio, risposte corrette e spiegazioni.</li>
-      <li>Puoi ripetere l'esercizio oppure passare al livello successivo.</li>
+      <li>I tuoi migliori punteggi restano salvati sui pulsanti dei livelli, così vedi subito cosa ripassare.</li>
     </ol>
-    <p class="note">Le spiegazioni compaiono soltanto dopo la consegna dell'intero esercizio.</p>
+    <p class="note">Le spiegazioni compaiono soltanto dopo la consegna dell'intero esercizio. Nelle domande a scelta multipla le opzioni vengono mescolate a ogni avvio.</p>
   </section>
+
   <div class="section-heading">
-    <div><h2>Argomenti</h2><p>15 argomenti · 3 livelli · 5 domande per livello, più allenamento spelling delle professioni e verifica delle frasi corrette e scorrette</p></div>
-    <button class="button secondary" id="printAll" type="button">Stampa elenco esercizi</button>
+    <div>
+      <h2>Argomenti</h2>
+      <p id="topicSummary">16 argomenti · 3 livelli · 5 domande per livello, più spelling delle professioni e sfida frasi corrette/scorrette</p>
+    </div>
+    <div class="heading-actions">
+      <button class="button secondary" id="clearHistory" type="button">Azzera cronologia</button>
+      <button class="button secondary" id="printAll" type="button">Stampa elenco esercizi</button>
+    </div>
   </div>
+
+  <div class="filter-bar" role="tablist" aria-label="Filtra argomenti">
+    <button class="filter-chip active" data-filter="all" type="button">Tutti</button>
+    <button class="filter-chip" data-filter="past" type="button">Passato</button>
+    <button class="filter-chip" data-filter="present" type="button">Presente</button>
+    <button class="filter-chip" data-filter="grammar" type="button">Regole e struttura</button>
+    <button class="filter-chip" data-filter="extra" type="button">Lessico ed errori</button>
+  </div>
+
   <section id="topicGrid" class="topic-grid" aria-live="polite"></section>
   <section id="exercise" class="panel exercise hidden" aria-live="polite"></section>
-  <footer><p>Materiale didattico per esercitazione. Le risposte vengono corrette nel browser e non sono inviate a un server.</p></footer>
+
+  <footer>
+    <p>Materiale didattico per esercitazione. Le risposte vengono corrette nel browser e non sono inviate a un server.</p>
+  </footer>
 </main>
-<script src="assets/exercises.js?v=9"></script>
-<script src="assets/app.js?v=9"></script>
+<script src="assets/exercises.js?v=10"></script>
+<script src="assets/app.js?v=10"></script>
 </body>
 </html>

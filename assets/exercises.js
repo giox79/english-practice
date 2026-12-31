@@ -935,7 +935,7 @@ window.EXERCISE_DATA = {
               "most large"
             ],
             "correct": 0,
-            "rule": "LARGE forma il superlativo con -est: the largest. Dopo ONE OF THE si usa un superlativo plurale."
+            "rule": "LARGE forma il superlativo con -est: the largest. Dopo ONE OF THE si usa un nome plurale dopo il superlativo."
           },
           {
             "q": "That was the ___ difficult question in the test.",
@@ -2443,6 +2443,169 @@ window.EXERCISE_DATA = {
             ],
             "correct": 0,
             "rule": "Usually indica un'abitudine: si usa il Present Simple, non am/is/are + verbo."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "past-simple-vs-continuous-visual",
+      "title": "Nuovi esercizi: Past Simple & Past Continuous",
+      "desc": "Metodo del 'film' (azione lunga in corso) e del 'lampo' (azione breve che interrompe), più azioni simultanee e forme negative/interrogative.",
+      "levels": [
+        [
+          {
+            "q": "While I ___ a shower, the lights suddenly went out.",
+            "options": [
+              "was taking",
+              "took",
+              "am taking"
+            ],
+            "correct": 0,
+            "rule": "Usa il metodo del 'film' e del 'lampo': fare la doccia era il 'film' in corso (Past Continuous: was taking), mentre la luce che va via è il 'lampo' che interrompe (went out)."
+          },
+          {
+            "q": "We were watching the match when Marco ___ a text message.",
+            "options": [
+              "sent",
+              "was sending",
+              "sends"
+            ],
+            "correct": 0,
+            "rule": "Guardare la partita è il 'film' (were watching). Inviare un messaggio è il 'lampo' puntuale e concluso: Past Simple, sent (verbo irregolare: send → sent)."
+          },
+          {
+            "q": "What ___ you doing when the teacher walked in?",
+            "options": [
+              "were",
+              "did",
+              "was"
+            ],
+            "correct": 0,
+            "rule": "La domanda riguarda il 'film' che era in corso quando è entrato l'insegnante. Con YOU si usa WERE + verbo in -ing."
+          },
+          {
+            "q": "She ___ to the music while she was studying.",
+            "options": [
+              "was listening",
+              "listened",
+              "listens"
+            ],
+            "correct": 0,
+            "rule": "Qui ci sono due 'film' contemporanei collegati da WHILE: entrambi usano il Past Continuous (was listening / was studying)."
+          },
+          {
+            "q": "They didn't ___ the game because it was raining heavily.",
+            "options": [
+              "finish",
+              "finished",
+              "finishing"
+            ],
+            "correct": 0,
+            "rule": "Dopo DIDN'T il verbo va sempre alla forma base (finish). Pioveva (was raining) è lo sfondo, il 'film' della scena."
+          }
+        ],
+        [
+          {
+            "q": "I ___ my key while I was running for the bus.",
+            "options": [
+              "dropped",
+              "was dropping",
+              "drop"
+            ],
+            "correct": 0,
+            "rule": "Correre per il bus è il 'film' in corso (was running). Far cadere la chiave è il 'lampo' istantaneo: Past Simple, dropped."
+          },
+          {
+            "q": "While Dad was cooking dinner, Mum ___ the table.",
+            "options": [
+              "was setting",
+              "sets",
+              "setted"
+            ],
+            "correct": 0,
+            "rule": "Due azioni lunghe che accadono insieme ('due film paralleli') si esprimono entrambe al Past Continuous: was cooking e was setting."
+          },
+          {
+            "q": "___ Anna sleeping when you called her last night?",
+            "options": [
+              "Was",
+              "Did",
+              "Were"
+            ],
+            "correct": 0,
+            "rule": "Dormire era l'azione in corso (il 'film') quando l'hai chiamata. Con Anna (she) la domanda al Past Continuous inizia con WAS."
+          },
+          {
+            "q": "He ___ his arm while he was playing basketball.",
+            "options": [
+              "broke",
+              "was breaking",
+              "breaked"
+            ],
+            "correct": 0,
+            "rule": "Giocare a basket è il 'film' (was playing). Farsi male/rompersi il braccio è il 'lampo' improvviso: break è irregolare → broke."
+          },
+          {
+            "q": "The students ___ listening when the bell rang.",
+            "options": [
+              "weren't",
+              "didn't",
+              "wasn't"
+            ],
+            "correct": 0,
+            "rule": "The students è plurale: la forma negativa del Past Continuous è WEREN'T + verbo in -ing."
+          }
+        ],
+        [
+          {
+            "q": "As I was crossing the square, I ___ my old coach.",
+            "options": [
+              "saw",
+              "was seeing",
+              "see"
+            ],
+            "correct": 0,
+            "rule": "AS introduce il 'film' (was crossing). Vedere l'allenatore è il 'lampo': see è irregolare → saw."
+          },
+          {
+            "q": "Why ___ she crying while everyone else was laughing?",
+            "options": [
+              "was",
+              "did",
+              "were"
+            ],
+            "correct": 0,
+            "rule": "Piangere e ridere sono due 'film' contemporanei. Con SHE si usa WAS nella domanda al Past Continuous."
+          },
+          {
+            "q": "Did you ___ anything strange while you were walking home?",
+            "options": [
+              "hear",
+              "heard",
+              "hearing"
+            ],
+            "correct": 0,
+            "rule": "Nella domanda al Past Simple si usa DID + soggetto + forma base (hear), anche se nella seconda parte c'è il Past Continuous."
+          },
+          {
+            "q": "The bike stopped suddenly while I ___ downhill.",
+            "options": [
+              "was riding",
+              "rode",
+              "am riding"
+            ],
+            "correct": 0,
+            "rule": "Fermarsi è il 'lampo' (stopped). Scendere in bici era il 'film' in corso: was riding."
+          },
+          {
+            "q": "I wasn't ___ attention, so I didn't understand the question.",
+            "options": [
+              "paying",
+              "paid",
+              "pay"
+            ],
+            "correct": 0,
+            "rule": "Dopo WASN'T nel Past Continuous serve sempre la forma in -ing: paying (pay attention)."
           }
         ]
       ]
