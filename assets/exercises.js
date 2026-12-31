@@ -282,8 +282,8 @@ window.EXERCISE_DATA = {
               "were preparing",
               "prepared"
             ],
-            "correct": 1,
-            "rule": "THE TEAM è considerato plurale in questa frase? No: team è un nome collettivo singolare. Si usa WAS preparing."
+            "correct": 0,
+            "rule": "TEAM è un nome collettivo singolare in questa frase: si usa WAS + verbo in -ING (was preparing)."
           },
           {
             "q": "Why ___ the children laughing?",
