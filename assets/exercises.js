@@ -172,14 +172,14 @@ window.EXERCISE_DATA = {
       "levels": [
         [
           {
-            "q": "At eight o'clock, I ___ dinner.",
+            "q": "While I ___ dinner, he called me.",
             "options": [
               "was having",
               "had",
               "am having"
             ],
             "correct": 0,
-            "rule": "Per un'azione in corso a un'ora precisa del passato si usa was/were + verbo in -ing."
+            "rule": "WHILE introduce l’azione che era già in corso: was having dinner (Past Continuous). He called me è l’azione breve che interrompe la prima (Past Simple)."
           },
           {
             "q": "They ___ football at five yesterday.",
